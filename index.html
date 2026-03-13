@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Putra N. Makatita">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+    <title>Betting Strategy Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="brand">
+                <div class="logo">⚖️</div>
+                <div>
+                    <h1>Betting Strategy Calculator</h1>
+                    <div class="subtitle">Kelly · Expected Value · Martingale — Rupiah default</div>
+                </div>
+            </div>
+
+            <div class="subtitle">Interactive & field-aware — only show inputs needed</div>
+        </div>
+
+        <div class="card">
+            <label for="strategy">Strategy</label>
+            <select id="strategy" aria-label="strategy">
+                <option value="kelly">Kelly Criterion</option>
+                <option value="ev">Expected Value (EV)</option>
+                <option value="martingale">Martingale</option>
+            </select>
+
+            <div style="display:flex;gap:10px;margin-top:12px;">
+                <div style="flex:1">
+                    <label for="currency">Currency</label>
+                    <select id="currency">
+                        <option value="idr">Rupiah (IDR)</option>
+                        <option value="usd">USD</option>
+                    </select>
+                </div>
+                <div style="width:150px">
+                    <label for="rate">IDR per USD</label>
+                    <input id="rate" type="number" value="15000" />
+                </div>
+            </div>
+
+            <div id="fieldsArea">
+
+                <div id="field-bankroll" style="display:block;">
+                    <label for="bankroll">Bankroll (total capital)</label>
+                    <input id="bankroll" type="number" value="5000000" />
+                    <div class="muted">Your total betting capital (used to size bets).</div>
+                </div>
+
+                <div id="field-prob" style="display:block;">
+                    <label for="prob">Win Probability (%)</label>
+                    <input id="prob" type="number" value="55" min="0" max="100" step="0.1" />
+                    <div class="muted">Estimate the chance of winning (e.g., 55 = 55%).</div>
+                </div>
+
+                <div id="field-odds" style="display:block;">
+                    <label for="odds">Decimal Odds (e.g., 2.00)</label>
+                    <input id="odds" type="number" value="2.00" min="1.01" step="0.01" />
+                    <div class="muted">Decimal odds format. 2.00 means you win 1× stake (stake returned + win).</div>
+                </div>
+                <div id="field-kelly" style="display:block;margin-top:8px;">
+                    <label for="kellyFrac">Fractional Kelly (reduce volatility)</label>
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <input id="kellyFrac" type="range" min="0" max="1" step="0.05" value="1" />
+                        <div id="kellyPct" class="muted" style="width:70px;text-align:right">100%</div>
+                    </div>
+                    <div class="muted">Fraction of full Kelly to use (0.5 = half-Kelly).</div>
+                </div>
+
+                <div id="field-ev-stake" style="display:none;">
+                    <label for="evStake">Stake for EV (amount you plan to bet)</label>
+                    <input id="evStake" type="number" placeholder="leave blank → suggest 1% of bankroll" />
+                    <div class="muted">Enter the stake to compute EV. If blank, a suggested stake (1% bankroll) is used.
+                    </div>
+                </div>
+
+                <div id="field-martingale" style="display:none;">
+                    <label for="martStart">Martingale — Starting Bet</label>
+                    <input id="martStart" type="number" placeholder="leave blank → 2% bankroll" />
+                    <div class="muted">If blank, the app uses 2% of bankroll.</div>
+
+                    <label for="martRounds" style="margin-top:8px">Max Rounds to show</label>
+                    <input id="martRounds" type="number" value="10" min="1" max="20" />
+                    <div class="muted">Number of doubling rounds to display (risk grows exponentially).</div>
+                </div>
+
+            </div>
+
+            <button id="calculateBtn" class="btn">Calculate</button>
+            <button id="resetBtn" class="btn secondary" style="margin-top:8px">Reset</button>
+
+            <div class="result" id="resultBox" aria-live="polite">
+                <div class="big" id="resultMain">—</div>
+                <div class="muted" id="resultSub">Fill inputs and click Calculate</div>
+            </div>
+
+            <div id="warning" style="display:none" class="alert"></div>
+        </div>
+
+        <div class="card">
+            <div class="desc-title">
+                <h2 id="descTitle">Kelly Criterion</h2>
+                <div class="tag" id="descTag">Mathematical</div>
+            </div>
+
+            <p id="descText" class="muted" style="margin-top:8px">
+                The Kelly Criterion chooses the stake fraction that maximizes long-term growth of your bankroll.
+            </p>
+
+            <div class="formula" id="formulaBox">
+                f* = (b·p − q) / b<br>
+                where b = odds − 1, p = win probability (0–1), q = 1 − p.
+            </div>
+
+            <div class="guide" id="howTo">
+            </div>
+            <div id="details" style="margin-top:12px"></div>
+        </div>
+        <footer>
+            Copyright © Putra N. Makatita | <br>
+            Email: <a href="mailto:putramakatita723@gmail.com">putramakatita723@gmail.com</a> | <br>
+            Linkedln: <a href="https://www.linkedin.com/in/putra-makatita-580640223/" target="_blank">putra makatita</a>
+        </footer>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
